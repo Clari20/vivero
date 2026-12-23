@@ -1,0 +1,10 @@
+{
+  "description": "Explora y compra plantas con búsqueda y filtros, gestión de cuenta, carrito, pagos y envío a domicilio, además de información del vivero y contacto.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
