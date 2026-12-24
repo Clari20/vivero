@@ -193,7 +193,19 @@ copia. Los pedidos y cuentas de la página publicada son independientes de los d
    - `git branch -M main`
    - `git remote add origin https://github.com/TU-USUARIO/vivero-raiz.git`
    - `git push -u origin main` (se abre el navegador para iniciar sesión en GitHub)
-5. **Para actualizar más adelante:** extraé el ZIP nuevo sobre la carpeta y corré
+5. **Si las fotos se ven rotas en la página publicada:** puede que Git las haya guardado con
+   Git LFS (pasa si existe un archivo `.gitattributes`). Se arregla así, en CMD y en la carpeta
+   del proyecto, de a uno:
+   - `del .gitattributes`
+   - `git rm -r --cached . -q`
+   - `git add .`
+   - `git cat-file -s :public/images/sansevieria.webp` (tiene que mostrar `22794`; si muestra
+     `130`, todavía se guarda con LFS)
+   - `git commit -m "Imagenes reales"`
+   - `git push`
+
+   Después Vercel vuelve a publicar y repara solo las fotos del catálogo.
+6. **Para actualizar más adelante:** extraé el ZIP nuevo sobre la carpeta y corré
    `git add .`, `git commit -m "Actualizacion"` y `git push`. Vercel vuelve a publicar solo.
 
 ### C. Crear la base de datos en Turso
